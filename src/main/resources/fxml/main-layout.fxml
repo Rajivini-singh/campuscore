@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="740" prefWidth="1180" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studentmanagement.controller.MainController">
+    <!-- Left Navigation Sidebar -->
+    <left>
+        <VBox spacing="6" styleClass="sidebar">
+            <!-- Brand & Application Name -->
+            <VBox spacing="4" styleClass="brand-box">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="🎓" style="-fx-font-size: 20px;" />
+                    <Label text="CampusCore" styleClass="brand-title" />
+                </HBox>
+                <Label text="Student Management System" styleClass="brand-tag" />
+            </VBox>
+
+            <Label text="MAIN NAVIGATION" styleClass="nav-section-title" />
+
+            <!-- Nav Buttons -->
+            <Button fx:id="btnNavDashboard" text="📊   Dashboard" onAction="#handleNavDashboard" styleClass="nav-button, nav-button-active" />
+            <Button fx:id="btnNavStudents" text="👨‍🎓   Students" onAction="#handleNavStudents" styleClass="nav-button" />
+            <Button fx:id="btnNavMarks" text="📝   Marks &amp; Grades" onAction="#handleNavMarks" styleClass="nav-button" />
+            <Button fx:id="btnNavAttendance" text="📅   Attendance" onAction="#handleNavAttendance" styleClass="nav-button" />
+
+            <Label text="CONFIGURATION" styleClass="nav-section-title" />
+            <Button fx:id="btnNavSettings" text="⚙   System Settings" onAction="#handleNavSettings" styleClass="nav-button" />
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- Sidebar Footer -->
+            <VBox spacing="4" styleClass="sidebar-footer">
+                <HBox alignment="CENTER_LEFT" spacing="6">
+                    <Label text="●" style="-fx-text-fill: #22c55e; -fx-font-size: 10px;" />
+                    <Label text="Phase 1 Active" style="-fx-text-fill: #22c55e; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                </HBox>
+                <Label text="Java 21 • JavaFX 21" styleClass="sidebar-footer-text" />
+                <Label text="v1.0.0 Desktop Client" styleClass="sidebar-footer-text" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- Top Header Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="top-header">
+            <VBox spacing="2">
+                <Label text="Student Management System" styleClass="header-title" />
+                <Label fx:id="lblHeaderSubtitle" text="Executive Dashboard" styleClass="header-subtitle" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+                <Label fx:id="lblHeaderDate" text="Academic Year 2026-2027" style="-fx-font-size: 12px; -fx-text-fill: #64748b;" />
+                <Separator orientation="VERTICAL" />
+                <Label text="Admin Session" styleClass="badge-pill" />
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- Center Content View Area -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #f8fafc;" />
+    </center>
+</BorderPane>

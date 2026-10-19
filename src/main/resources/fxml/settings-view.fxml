@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studentmanagement.controller.SettingsController">
+    <content>
+        <VBox spacing="24" styleClass="view-container">
+            <!-- View Header -->
+            <VBox spacing="4" styleClass="view-header">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="System Settings &amp; Preferences" styleClass="view-title" />
+                    <Label text="Diagnostics" styleClass="badge-pill" />
+                </HBox>
+                <Label text="Manage application configuration, verify runtime environment, view storage diagnostics, and configure institutional preferences." styleClass="view-description" />
+            </VBox>
+
+            <!-- Card 1: Application Information & Environment -->
+            <VBox spacing="14" styleClass="panel-card">
+                <HBox alignment="CENTER_LEFT">
+                    <VBox spacing="2">
+                        <Label text="Application Environment &amp; Diagnostics" styleClass="panel-title" />
+                        <Label text="Core runtime details and platform compatibility status" styleClass="panel-subtitle" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="Java 21 Oracle JDK" styleClass="badge-pill" />
+                </HBox>
+
+                <GridPane hgap="16" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="30.0" />
+                        <ColumnConstraints percentWidth="70.0" />
+                    </columnConstraints>
+
+                    <Label text="Application Name:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label text="Student Management System (CampusCore)" style="-fx-font-weight: bold; -fx-text-fill: #0f172a;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Application Version:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label text="v1.0.0 (Final Release - College OOP Project)" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Java Runtime:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <Label fx:id="lblJavaVersion" text="Java 21.0.12 (Oracle Corporation)" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="JavaFX Framework:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <Label fx:id="lblJavaFxVersion" text="OpenJFX 21.0.2" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <Label text="Host Operating System:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <Label fx:id="lblOsInfo" text="Windows 11 (amd64)" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                </GridPane>
+            </VBox>
+
+            <!-- Card 2: Persistent Storage Management -->
+            <VBox spacing="14" styleClass="panel-card">
+                <HBox alignment="CENTER_LEFT">
+                    <VBox spacing="2">
+                        <Label text="Persistent Storage Configuration" styleClass="panel-title" />
+                        <Label text="Application records are mapped to an OS-standard writable location" styleClass="panel-subtitle" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <HBox spacing="8">
+                        <Button fx:id="btnOpenDataFolder" text="📂 Open Data Directory" onAction="#handleOpenDataFolder" styleClass="button-secondary" />
+                        <Button fx:id="btnVerifyStorage" text="🔍 Verify Writable Access" onAction="#handleVerifyStorage" styleClass="button-secondary" />
+                    </HBox>
+                </HBox>
+
+                <VBox spacing="8" style="-fx-background-color: #f8fafc; -fx-padding: 14; -fx-background-radius: 6px; -fx-border-color: #e2e8f0; -fx-border-radius: 6px;">
+                    <Label text="Resolved Data Directory:" styleClass="form-label" />
+                    <Label fx:id="lblStoragePath" text="C:\Users\...\AppData\Local\StudentManagementSystem\data" wrapText="true" style="-fx-font-family: Consolas, monospace; -fx-font-size: 12px; -fx-text-fill: #2563eb;" />
+                    <Label fx:id="lblStorageStatus" text="Status: Active &amp; Writable (Phase 4 Verified)" style="-fx-font-size: 11px; -fx-text-fill: #16a34a;" />
+                </VBox>
+
+                <Label text="💡 Note: StorageConfig ensures records survive application restarts without assuming the application installation folder is writable." wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+            </VBox>
+
+            <!-- Card 3: Demonstration Data Loader -->
+            <VBox spacing="14" styleClass="panel-card">
+                <HBox alignment="CENTER_LEFT">
+                    <VBox spacing="2">
+                        <Label text="College Project Viva &amp; Demonstration Data" styleClass="panel-title" />
+                        <Label text="Load a consistent dataset of sample students, course evaluations, and attendance records" styleClass="panel-subtitle" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="📥 Populate Demo Dataset" onAction="#handleLoadDemoData" styleClass="button-primary" />
+                </HBox>
+
+                <Label text="🛡 Safety Guarantee: Loading demo data will never overwrite your existing records, and will skip any student IDs that already exist to prevent duplicates." wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+            </VBox>
+
+            <!-- Card 4: Academic Preferences -->
+            <VBox spacing="14" styleClass="panel-card">
+                <VBox spacing="2">
+                    <Label text="Institutional &amp; Academic Preferences" styleClass="panel-title" />
+                    <Label text="Default parameters for enrollment terms, evaluation, and grade calculation" styleClass="panel-subtitle" />
+                </VBox>
+
+                <GridPane hgap="16" vgap="14">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="30.0" />
+                        <ColumnConstraints percentWidth="70.0" />
+                    </columnConstraints>
+
+                    <Label text="Active Academic Year:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <ComboBox fx:id="cmbAcademicYear" prefWidth="240" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Current Term / Semester:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <ComboBox fx:id="cmbTerm" prefWidth="240" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Attendance Threshold Alert:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <HBox alignment="CENTER_LEFT" spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <Label text="80% Minimum Attendance Required" style="-fx-font-weight: bold; -fx-text-fill: #334155;" />
+                    </HBox>
+                </GridPane>
+
+                <HBox alignment="CENTER_RIGHT" spacing="12">
+                    <Button text="Save Preferences" onAction="#handleSavePreferences" styleClass="button-secondary" />
+                </HBox>
+            </VBox>
+
+            <!-- Card 5: Application Launcher & Instance Status -->
+            <VBox spacing="14" styleClass="panel-card">
+                <HBox alignment="CENTER_LEFT">
+                    <VBox spacing="2">
+                        <Label text="Application Launcher &amp; Instance Status" styleClass="panel-title" />
+                        <Label text="Process lifecycle status and standalone launcher utility" styleClass="panel-subtitle" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="🚀 Launch Application (Active)" onAction="#handleAttemptRelaunch" styleClass="button-secondary" />
+                </HBox>
+
+                <VBox spacing="8" style="-fx-background-color: #f8fafc; -fx-padding: 14; -fx-background-radius: 6px; -fx-border-color: #e2e8f0; -fx-border-radius: 6px;">
+                    <Label text="Current Session: Active Primary Instance (Running)" style="-fx-font-weight: bold; -fx-text-fill: #16a34a;" />
+                    <Label text="💡 Note: To protect persistent JSON file integrity, the application enforces single-instance execution. The dedicated standalone launcher is available via launch.bat (or scripts\launch.bat) or com.studentmanagement.launcher.ProjectLauncher." wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+                </VBox>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

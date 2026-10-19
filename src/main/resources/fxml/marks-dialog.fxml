@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18" styleClass="dialog-container" stylesheets="@../css/styles.css" prefWidth="460" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studentmanagement.controller.MarksDialogController">
+    <!-- Header -->
+    <VBox spacing="4">
+        <Label fx:id="lblDialogTitle" text="Add Subject Mark" styleClass="dialog-title" />
+        <Label fx:id="lblDialogSubtitle" text="Record evaluation score for student course assessment" styleClass="dialog-subtitle" />
+    </VBox>
+
+    <!-- Error/Validation Banner -->
+    <Label fx:id="lblValidationMessage" text="" textFill="#dc2626" style="-fx-font-size: 12px; -fx-font-weight: bold;" visible="false" managed="false" />
+
+    <!-- Form Grid -->
+    <GridPane hgap="12" vgap="14">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="35.0" />
+            <ColumnConstraints percentWidth="65.0" />
+        </columnConstraints>
+
+        <!-- Subject Code -->
+        <Label text="Subject Code *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtSubjectCode" promptText="e.g. CS201" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <!-- Subject Name -->
+        <Label text="Subject Name *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtSubjectName" promptText="e.g. Data Structures" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <!-- Exam Type -->
+        <Label text="Exam Type *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <ComboBox fx:id="cmbExamType" promptText="Select Evaluation Type" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <!-- Score Obtained -->
+        <Label text="Score Obtained *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextField fx:id="txtScore" promptText="e.g. 85.5" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <!-- Maximum Score -->
+        <Label text="Maximum Score *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <TextField fx:id="txtMaxScore" text="100.0" promptText="e.g. 100.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+    </GridPane>
+
+    <!-- Actions Footer -->
+    <HBox alignment="CENTER_RIGHT" spacing="12" styleClass="dialog-footer">
+        <Button fx:id="btnCancel" text="Cancel" onAction="#handleCancel" styleClass="button-secondary" />
+        <Button fx:id="btnSave" text="Save Mark" onAction="#handleSave" styleClass="button-primary" />
+    </HBox>
+</VBox>

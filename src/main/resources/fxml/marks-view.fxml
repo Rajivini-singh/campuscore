@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20" styleClass="view-container" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studentmanagement.controller.MarksController">
+    <!-- View Header -->
+    <VBox spacing="4" styleClass="view-header">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Academic Performance &amp; Marks" styleClass="view-title" />
+            <Label text="Subject-Wise View" styleClass="badge-pill" />
+        </HBox>
+        <Label text="Review subject scores, evaluate semester grading, record assessments, and calculate cumulative performance." styleClass="view-description" />
+    </VBox>
+
+    <!-- Student Selection & Action Controls -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Select Student:" styleClass="form-label" />
+        <ComboBox fx:id="cmbStudentSelector" prefWidth="320" promptText="Choose a student..." />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="btnDeleteMark" text="🗑 Delete Selected Mark" onAction="#handleDeleteMark" styleClass="button-danger" />
+        <Button fx:id="btnEditMark" text="✏ Update Selected Mark" onAction="#handleEditMark" styleClass="button-secondary" />
+        <Button fx:id="btnAddMark" text="➕ Add Subject Mark" onAction="#handleAddMark" styleClass="button-primary" />
+    </HBox>
+
+    <!-- Student Academic Summary Cards -->
+    <GridPane hgap="16" vgap="16">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="33.3" />
+            <ColumnConstraints percentWidth="33.3" />
+            <ColumnConstraints percentWidth="33.4" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints minHeight="90" />
+        </rowConstraints>
+
+        <!-- Selected Student Profile Banner -->
+        <VBox spacing="4" styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="STUDENT PROFILE" styleClass="stat-card-title" />
+            <Label fx:id="lblStudentName" text="Alex Morgan (STU-1001)" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" />
+            <Label fx:id="lblStudentProgram" text="Computer Science • Semester 4" style="-fx-font-size: 12px; -fx-text-fill: #64748b;" />
+        </VBox>
+
+        <!-- Average Score & Grade -->
+        <VBox spacing="4" styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="CUMULATIVE AVERAGE" styleClass="stat-card-title" />
+            <HBox alignment="BASELINE_LEFT" spacing="8">
+                <Label fx:id="lblAverageScore" text="86.2%" styleClass="stat-card-value" />
+                <Label fx:id="lblAverageGrade" text="Grade: A" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2563eb;" />
+            </HBox>
+            <Label text="Institutional Standing: Good Standing" styleClass="stat-card-subtext" />
+        </VBox>
+
+        <!-- Enrolled Subjects Count -->
+        <VBox spacing="4" styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <Label text="EVALUATED SUBJECTS" styleClass="stat-card-title" />
+            <Label fx:id="lblTotalSubjects" text="5 Courses" styleClass="stat-card-value" />
+            <Label fx:id="lblPassedSubjects" text="5 of 5 assessments completed" style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+        </VBox>
+    </GridPane>
+
+    <!-- Subject Marks TableView -->
+    <VBox VBox.vgrow="ALWAYS" styleClass="panel-card" spacing="10">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Subject Evaluation Sheet" styleClass="panel-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblEvaluationCount" text="Showing 5 evaluations" style="-fx-font-size: 12px; -fx-text-fill: #64748b;" />
+        </HBox>
+
+        <TableView fx:id="marksTable" VBox.vgrow="ALWAYS">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="colSubjectCode" prefWidth="120" text="Subject Code" />
+                <TableColumn fx:id="colSubjectName" prefWidth="240" text="Subject Name" />
+                <TableColumn fx:id="colExamType" prefWidth="180" text="Assessment Type" />
+                <TableColumn fx:id="colScore" prefWidth="130" text="Score / Max" />
+                <TableColumn fx:id="colPercentage" prefWidth="120" text="Percentage" />
+                <TableColumn fx:id="colGrade" prefWidth="90" text="Grade" />
+                <TableColumn fx:id="colStatus" prefWidth="130" text="Outcome" />
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <Label text="Grading Scheme: A+ (≥90%), A (≥80%), B+ (≥75%), B (≥70%), C (≥60%), D (≥50%), F (&lt;50%)" style="-fx-font-size: 11px; -fx-text-fill: #94a3b8;" />
+        </HBox>
+    </VBox>
+</VBox>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="0" prefWidth="580" prefHeight="580" style="-fx-background-color: #0f172a;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studentmanagement.launcher.ProjectLauncherController">
+
+    <!-- Top Branding Banner -->
+    <VBox alignment="CENTER" spacing="8" style="-fx-padding: 32 24 24 24; -fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 0 0 1 0;">
+        <HBox alignment="CENTER" spacing="12">
+            <Label text="🎓" style="-fx-font-size: 32px;" />
+            <VBox alignment="CENTER_LEFT" spacing="2">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="CampusCore" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #ffffff;" />
+                    <Label text="v1.0.0" styleClass="badge-pill" />
+                </HBox>
+                <Label text="Student Management System • Official Project Launcher" style="-fx-font-size: 12px; -fx-text-fill: #94a3b8;" />
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Main Content Body -->
+    <VBox spacing="20" VBox.vgrow="ALWAYS" style="-fx-padding: 24 32 24 32;">
+
+        <!-- Pre-flight Environment Checks Card -->
+        <VBox spacing="10" style="-fx-background-color: #1e293b; -fx-padding: 16; -fx-background-radius: 8px; -fx-border-color: #334155; -fx-border-radius: 8px;">
+            <Label text="SYSTEM PRE-FLIGHT DIAGNOSTICS" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94a3b8;" />
+
+            <VBox spacing="6">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="lblJavaStatusIcon" text="✔" style="-fx-font-weight: bold; -fx-text-fill: #22c55e;" />
+                    <Label fx:id="lblJavaVersion" text="Java Runtime: Checking..." style="-fx-font-size: 12px; -fx-text-fill: #e2e8f0;" />
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="lblJavaFxStatusIcon" text="✔" style="-fx-font-weight: bold; -fx-text-fill: #22c55e;" />
+                    <Label fx:id="lblJavaFxVersion" text="JavaFX Framework: Checking..." style="-fx-font-size: 12px; -fx-text-fill: #e2e8f0;" />
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="lblStorageStatusIcon" text="✔" style="-fx-font-weight: bold; -fx-text-fill: #22c55e;" />
+                    <Label fx:id="lblStoragePath" text="Persistent Storage: Checking..." style="-fx-font-size: 12px; -fx-text-fill: #e2e8f0;" wrapText="true" />
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="lblInstanceStatusIcon" text="✔" style="-fx-font-weight: bold; -fx-text-fill: #22c55e;" />
+                    <Label fx:id="lblInstanceStatus" text="Instance Check: Standby" style="-fx-font-size: 12px; -fx-text-fill: #e2e8f0;" />
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <!-- Prominent Launch Application Section -->
+        <VBox alignment="CENTER" spacing="12" style="-fx-padding: 10 0 10 0;">
+            <Button fx:id="btnLaunchApp" text="🚀 Launch Application" onAction="#handleLaunchApplication" prefHeight="48" prefWidth="380" style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-cursor: hand;" />
+            <Label fx:id="lblLaunchFeedback" text="Ready to initialize desktop workstation" style="-fx-font-size: 11px; -fx-text-fill: #94a3b8;" />
+        </VBox>
+
+        <!-- Auxiliary Tools -->
+        <HBox alignment="CENTER" spacing="12">
+            <Button fx:id="btnSeedDemo" text="📥 Populate Demo Data" onAction="#handleSeedDemoData" styleClass="button-secondary" prefWidth="180" />
+            <Button fx:id="btnVerifyStorage" text="🔍 Verify Storage" onAction="#handleVerifyStorage" styleClass="button-secondary" prefWidth="180" />
+        </HBox>
+    </VBox>
+
+    <!-- Footer Status Bar -->
+    <HBox alignment="CENTER" spacing="8" style="-fx-padding: 14 24 14 24; -fx-background-color: #0b1120; -fx-border-color: #1e293b; -fx-border-width: 1 0 0 0;">
+        <Label text="College OOP Final Submission • Oracle JDK 21 • Single-Instance Protected" style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+    </HBox>
+
+</VBox>

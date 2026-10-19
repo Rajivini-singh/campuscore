@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20" styleClass="view-container" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studentmanagement.controller.StudentController">
+    <!-- View Header -->
+    <VBox spacing="4" styleClass="view-header">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Student Directory &amp; Management" styleClass="view-title" />
+            <Label fx:id="lblStudentCountBadge" text="0 Students" styleClass="badge-pill" />
+        </HBox>
+        <Label text="Manage enrolled students, search profiles, view academic status, and update student records." styleClass="view-description" />
+    </VBox>
+
+    <!-- Action & Filter Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <TextField fx:id="txtSearch" promptText="🔍 Search by name, ID, or department..." styleClass="search-field" HBox.hgrow="NEVER" />
+        <ComboBox fx:id="cmbDeptFilter" promptText="All Departments" prefWidth="200" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="btnResetFilter" text="Reset" onAction="#handleResetFilter" styleClass="button-secondary" />
+        <Button fx:id="btnEditStudent" text="✏ Edit Selected" onAction="#handleEditStudent" styleClass="button-secondary" />
+        <Button fx:id="btnDeleteStudent" text="🗑 Delete" onAction="#handleDeleteStudent" styleClass="button-danger" />
+        <Button fx:id="btnAddStudent" text="➕ Add Student" onAction="#handleAddStudent" styleClass="button-primary" />
+    </HBox>
+
+    <!-- Main Student TableView -->
+    <VBox VBox.vgrow="ALWAYS" styleClass="panel-card" spacing="10">
+        <TableView fx:id="studentsTable" VBox.vgrow="ALWAYS">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="colStudentId" prefWidth="120" text="Student ID" />
+                <TableColumn fx:id="colFullName" prefWidth="180" text="Full Name" />
+                <TableColumn fx:id="colEmail" prefWidth="220" text="Email Address" />
+                <TableColumn fx:id="colDepartment" prefWidth="180" text="Department" />
+                <TableColumn fx:id="colSemester" prefWidth="120" text="Semester" />
+                <TableColumn fx:id="colEnrollmentDate" prefWidth="130" text="Enrolled Date" />
+                <TableColumn fx:id="colStatus" prefWidth="110" text="Status" />
+            </columns>
+        </TableView>
+
+        <!-- Status Summary Bar -->
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <Label fx:id="lblTableStatus" text="Showing 0 students" style="-fx-font-size: 12px; -fx-text-fill: #64748b;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="💡 Tip: Select a row and click 'Edit' or double-click to view details" style="-fx-font-size: 11px; -fx-text-fill: #94a3b8;" />
+        </HBox>
+    </VBox>
+</VBox>

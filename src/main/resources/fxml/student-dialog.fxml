@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18" styleClass="dialog-container" stylesheets="@../css/styles.css" prefWidth="480" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studentmanagement.controller.StudentDialogController">
+    <!-- Dialog Header -->
+    <VBox spacing="4">
+        <Label fx:id="lblDialogTitle" text="Add New Student" styleClass="dialog-title" />
+        <Label fx:id="lblDialogSubtitle" text="Fill in the student details below. All fields marked with * are required." styleClass="dialog-subtitle" />
+    </VBox>
+
+    <!-- Error/Validation Banner -->
+    <Label fx:id="lblValidationMessage" text="" textFill="#dc2626" style="-fx-font-size: 12px; -fx-font-weight: bold;" visible="false" managed="false" />
+
+    <!-- Form Grid -->
+    <GridPane hgap="12" vgap="14">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="32.0" />
+            <ColumnConstraints percentWidth="68.0" />
+        </columnConstraints>
+
+        <!-- Student ID -->
+        <Label text="Student ID *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtStudentId" promptText="e.g. STU-1011" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <!-- First Name -->
+        <Label text="First Name *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtFirstName" promptText="e.g. Liam" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <!-- Last Name -->
+        <Label text="Last Name *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtLastName" promptText="e.g. O'Connor" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <!-- Email -->
+        <Label text="Email Address *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextField fx:id="txtEmail" promptText="e.g. liam.o@campus.edu" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <!-- Department -->
+        <Label text="Department *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <ComboBox fx:id="cmbDepartment" promptText="Select Department" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <!-- Semester -->
+        <Label text="Semester *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <ComboBox fx:id="cmbSemester" promptText="Select Semester" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+        <!-- Status -->
+        <Label text="Status" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+        <ComboBox fx:id="cmbStatus" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+    </GridPane>
+
+    <!-- Dialog Actions Footer -->
+    <HBox alignment="CENTER_RIGHT" spacing="12" styleClass="dialog-footer">
+        <Button fx:id="btnCancel" text="Cancel" onAction="#handleCancel" styleClass="button-secondary" />
+        <Button fx:id="btnSave" text="Save Student" onAction="#handleSave" styleClass="button-primary" />
+    </HBox>
+</VBox>
