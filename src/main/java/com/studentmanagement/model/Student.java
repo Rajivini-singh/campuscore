@@ -125,3 +125,8 @@ public class Student extends Person {
         return getFullName() + " (" + getStudentId() + ")";
     }
 }
+
+class abstract{
+}
+
+}
