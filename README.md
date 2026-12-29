@@ -244,3 +244,4 @@ To demonstrate this project to your examiner or instructor:
    - **Course Marks**: Select different students from the dropdown to view their subject breakdown, grade badges, and calculated GPA.
    - **Attendance**: View roll-call records for today or previous dates, click `"✓ Mark All Present"`, or double-click any row to cycle through `Present` -> `Absent` -> `Late` -> `Excused`.
 6. Close the application and reopen it to demonstrate persistent storage. All records will reload identically from disk.
+# campuscore
